@@ -75,3 +75,22 @@ def drukuj_linie_w_poziomie(szerokosc_linii: int, y_linii: int):
 
 def wysrodkuj_tekst(tekst: str, miejsce: int, znak_zapelniacz: str):
     return tekst.center(miejsce, znak_zapelniacz)
+
+def drukuj_kwadrat(
+    x: int,
+    y: int,
+    szerokosc: int,
+    wysokosc: int,
+    znak_lini_poz: str = SpecjalneZnaki.POZIOMA_LINIA_PODWOJNA.value,
+    znak_lini_pion: str = SpecjalneZnaki.PIONOWA_LINIA_PODWOJNA.value,
+    znak_naroznik_lewy_dolny:str = SpecjalneZnaki.NAROZNIK_LEWY_DOLNY.value,
+    znak_naroznik_prawy_dolny:str = SpecjalneZnaki.NAROZNIK_PRAWY_DOLNY.value,
+    znak_naroznik_lewy_gorny:str = SpecjalneZnaki.NAROZNIK_LEWY_GORNY.value,
+    znak_naroznik_prawy_gorny:str = SpecjalneZnaki.NAROZNIK_PRAWY_GORNY.value):
+    
+    drukuj_xy(x, y, f"{znak_naroznik_lewy_gorny}{znak_lini_poz * (szerokosc - 2)}{znak_naroznik_prawy_gorny}")
+    
+    for wys in range(1, wysokosc + 1):
+        drukuj_xy(x, y + wys, f"{znak_lini_pion}{" " * (szerokosc - 2)}{znak_lini_pion}")
+    
+    drukuj_xy(x, y + wysokosc, f"{znak_naroznik_lewy_dolny}{znak_lini_poz * (szerokosc - 2)}{znak_naroznik_prawy_dolny}")
