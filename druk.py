@@ -16,11 +16,11 @@ def nowa_linia():
     print("\n", end="")
 
 def __get_druk(tekst: str, kolor: Kolor = Kolor.BIALY, kolorTla: Kolor = Kolor.CZARNY, styl: StylTekstu = StylTekstu.ZWYKLY):
-    stylStr = f"{styl.value}"
+    stylStr = f"{str(styl.value)}"
     kolorStr = f"38;5;{kolor.value}"
     kolorTlaStr = f"48;5;{kolorTla.value}"
     
-    return f"\033[{stylStr};{kolorStr};{kolorTlaStr}m{tekst}\033[0m"
+    return f"\033[{stylStr}m\033[{kolorStr}m\033[{kolorTlaStr}m{tekst}\033[0m"
 
 def drukuj(tekst: str, kolor: Kolor = Kolor.BIALY, kolorTla: Kolor = Kolor.CZARNY, styl: StylTekstu = StylTekstu.ZWYKLY):
     print(__get_druk(tekst, kolor, kolorTla, styl), end="")
@@ -41,6 +41,23 @@ def drukuj_xy(
     
     print("\033[u", end="")
 
+def zawijaj_tekst(
+        tekst: str,
+        szerokosc: int,
+        kolor: Kolor = Kolor.BIALY,
+        kolor_tla: Kolor = Kolor.CZARNY,
+        styl: StylTekstu = StylTekstu.ZWYKLY
+        ) -> list[str]:
+    
+    linie = textwrap.wrap(
+        tekst,
+        width=szerokosc,
+        replace_whitespace=False,
+        drop_whitespace=False
+    )
+    
+    return linie
+
 def drukuj_xy_zawijanie(
         x: int,
         y: int,
@@ -51,12 +68,7 @@ def drukuj_xy_zawijanie(
         styl: StylTekstu = StylTekstu.ZWYKLY
         ):
 
-    linie = textwrap.wrap(
-        tekst,
-        width=szerokosc,
-        replace_whitespace=False,
-        drop_whitespace=False
-    )
+    linie = zawijaj_tekst(tekst, szerokosc, kolor, kolor_tla, styl)
     
     print("\033[s", end="")
 
@@ -81,6 +93,12 @@ def drukuj_prostokat(
     y: int,
     szerokosc: int,
     wysokosc: int,
+    tekst: str = "",
+    kolor_tekstu: Kolor = Kolor.BIALY,
+    kolor_ramki: Kolor = Kolor.BIALY,
+    kolor_tla: Kolor = Kolor.CZARNY,
+    styl_tekstu: StylTekstu = StylTekstu.ZWYKLY,
+    styl_ramki: StylTekstu = StylTekstu.ZWYKLY,
     znak_lini_poz: str = SpecjalneZnaki.POZIOMA_LINIA_PODWOJNA.value,
     znak_lini_pion: str = SpecjalneZnaki.PIONOWA_LINIA_PODWOJNA.value,
     znak_naroznik_lewy_dolny:str = SpecjalneZnaki.NAROZNIK_LEWY_DOLNY.value,
@@ -88,9 +106,14 @@ def drukuj_prostokat(
     znak_naroznik_lewy_gorny:str = SpecjalneZnaki.NAROZNIK_LEWY_GORNY.value,
     znak_naroznik_prawy_gorny:str = SpecjalneZnaki.NAROZNIK_PRAWY_GORNY.value):
     
-    drukuj_xy(x, y, f"{znak_naroznik_lewy_gorny}{znak_lini_poz * (szerokosc - 2)}{znak_naroznik_prawy_gorny}")
+    drukuj_xy(x, y, f"{znak_naroznik_lewy_gorny}{znak_lini_poz * (szerokosc - 2)}{znak_naroznik_prawy_gorny}", kolor_tla=kolor_tla, kolor=kolor_ramki, styl=styl_ramki)
     
     for wys in range(1, wysokosc + 1):
-        drukuj_xy(x, y + wys, f"{znak_lini_pion}{" " * (szerokosc - 2)}{znak_lini_pion}")
+        drukuj_xy(x, y + wys, f"{znak_lini_pion}{" " * (szerokosc - 2)}{znak_lini_pion}", kolor_ramki, kolor_tla, styl_ramki)
     
-    drukuj_xy(x, y + wysokosc, f"{znak_naroznik_lewy_dolny}{znak_lini_poz * (szerokosc - 2)}{znak_naroznik_prawy_dolny}")
+    drukuj_xy(x, y + wysokosc, f"{znak_naroznik_lewy_dolny}{znak_lini_poz * (szerokosc - 2)}{znak_naroznik_prawy_dolny}", kolor_ramki, kolor_tla, styl_ramki)
+
+    if tekst != "":
+        linie = zawijaj_tekst(tekst, szerokosc - 2)
+        for i in range(len(linie)):
+            drukuj_xy(x + 1, y + 1 + i, linie[i], kolor_tekstu, kolor_tla, styl_tekstu)
