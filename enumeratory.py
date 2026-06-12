@@ -1,0 +1,46 @@
+from enum import Enum
+
+## Opcje Tekstu
+
+class Kolor(Enum):
+    CZARNY = 0
+    CZERWONY = 196
+    ZIELONY = 112
+    ZOLTY = 226
+    NIEBIESKI = 32
+    ROZOWY = 200
+    JASNY_NIEBIESKI = 51
+    BIALY = 255
+    BRAZOWY = 94
+    JASNY_ROZOWY = 225
+    SZARY = 245
+    PIASKOWY = 11
+    CIEMNY_ZIELONY = 22
+    PYTAJNIKOWY = 12
+    KROKODYLOWY = 40
+    GNIAZDOWY = 166
+    MALPISTY = 130
+    ZIELONKAWY = 157
+
+class StylTekstu(Enum):
+    ZWYKLY = 0
+    POGROBIONY = 1
+    CIEMNY = 2
+    KURSYWA = 3
+    PODKRESLENIE = 4
+    MRUGANIE = 5
+    NA_ODWROT = 7
+    UKRYTY = 8
+    PRZEKRESLENIE = 9
+
+class SpecjalneZnaki(Enum):
+    PELNY_BLOK = chr(9608)
+    PIONOWA_LINIA_PODWOJNA = chr(9553)
+    POZIOMA_LINIA_PODWOJNA = chr(9552)
+    ROZWIDLENIE_GORA_PODWOJNE= chr(9577)
+    STRZALKA_W_PRAWO = chr(8594)
+    USMIECH = chr(9786)
+    KROPKA = chr(9675)
+    ROZWIDLENIE_W_PRAWO = chr(9568)
+    ROZWIDLENIE_W_LEWO = chr(9571)
+    NIESKONCZONOSC = chr(8734)
