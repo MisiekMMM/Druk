@@ -76,7 +76,7 @@ def drukuj_linie_w_poziomie(szerokosc_linii: int, y_linii: int):
 def wysrodkuj_tekst(tekst: str, miejsce: int, znak_zapelniacz: str):
     return tekst.center(miejsce, znak_zapelniacz)
 
-def drukuj_kwadrat(
+def drukuj_prostokat(
     x: int,
     y: int,
     szerokosc: int,
